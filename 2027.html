@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+      color: #f8fafc;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.25rem);
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fde68a, #f59e0b, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.9rem;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .unit {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 0.9rem 0.5rem;
+    }
+
+    .num {
+      display: block;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: #fde68a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #090d16;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.45);
+    }
+
+    .spark {
+      position: fixed;
+      top: -2rem;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Welcome 2027</span>
+    <h1>Happy New Year 2027</h1>
+    <p class="message" id="greetingText">
+      Wishing you health, joy, and fresh opportunities throughout every day of 2027.
+    </p>
+
+    <section class="countdown" aria-label="Countdown to 2027">
+      <div class="unit"><span class="num" id="days">00</span><span class="label">Days</span></div>
+      <div class="unit"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="unit"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="unit"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+    </section>
+
+    <button type="button" id="celebrateBtn">Celebrate 2027</button>
+  </main>
+
+  <script>
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const greetingEl = document.getElementById("greetingText");
+    const btn = document.getElementById("celebrateBtn");
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        greetingEl.textContent = "2027 is here! Cheers to a bright year ahead.";
+        return;
+      }
+
+      daysEl.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      hoursEl.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+      minutesEl.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+      secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+
+    function launchSparks(count = 24) {
+      const symbols = ["✨", "🎉", "🥂", "🎆", "⭐"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "spark";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    btn.addEventListener("click", () => launchSparks(30));
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
